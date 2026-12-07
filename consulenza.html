@@ -351,7 +351,7 @@ document.addEventListener('click',function(e){
   if(h.indexOf('wa.me/')>-1)mpContact('whatsapp');
   else if(h.indexOf('tel:')===0)mpContact('telefono');
   else if(h.indexOf('mailto:')===0)mpContact('email');
-  else if(h.indexOf('calendly.com')>-1)mpContact('calendly');
+  else if(h.indexOf('prenota.mipassalacqua.it')>-1)mpContact('calendly');
 },true);
 </script>
 <style>
@@ -362,14 +362,16 @@ document.addEventListener('click',function(e){
 #mp-consent button{font:inherit;cursor:pointer;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink)}
 #mp-consent button.ok{background:var(--btn);color:var(--btn-text);border-color:var(--btn)}
 </style>
+<style>@media (max-width:720px){.navlinks{flex-wrap:wrap;gap:6px 16px}.navmail{display:none}}</style>
 </head>
 <body>
 <nav>
   <div class="wrap">
     <a class="brand" href="index.html">mipassalacqua.it</a>
     <div class="navlinks">
+      <a class="navlink" href="prenotazioni-dirette.html">Prenotazioni dirette</a>
+      <a class="navlink" href="lavorare-meglio.html">Lavorare meglio</a>
       <a class="navlink" href="notizie.html">Notizie</a>
-      <a class="navlink" href="hospitality/">Hospitality Day</a>
       <a class="navcta" href="#contatti">Scrivimi</a>
     </div>
   </div>
@@ -384,7 +386,7 @@ document.addEventListener('click',function(e){
         <a class="btn" href="https://wa.me/393400686228?text=Ciao%20Michele%2C%20ho%20visto%20mipassalacqua.it%3A%20vorrei%20parlarti%20della%20mia%20struttura.">Scrivimi su WhatsApp</a>
         <a class="btn out" href="tel:+393400686228">Chiamami: 340 068 6228</a>
       </div>
-      <p class="cta-note">Prima telefonata di 20 minuti, senza impegno. Rispondo io, non un'agenzia. <a class="ghost" href="https://calendly.com/michele-passalacqua/meet">Oppure prenota un orario</a></p>
+      <p class="cta-note">Prima telefonata di 20 minuti, senza impegno. Rispondo io, non un'agenzia. <a class="ghost" href="https://prenota.mipassalacqua.it/?tipo=telefonata&amp;durata=20">Oppure prenota un orario</a></p>
     </div>
     <figure><img class="portrait" src="img/ritratto.jpg" width="760" height="1141" fetchpriority="high" decoding="async" alt="Michele Passalacqua, consulente hotel e albergatore ad Arezzo"></figure>
   </div>
@@ -607,7 +609,7 @@ document.addEventListener('click',function(e){
     </div>
     <div class="sec-cta">
       <p><b>Una telefonata di 20 minuti</b> basta per capire se c'è un incastro e da quale fase partire.</p>
-      <a class="btn" href="https://calendly.com/michele-passalacqua/meet">Prenota 20 minuti</a>
+      <a class="btn" href="https://prenota.mipassalacqua.it/?tipo=telefonata&amp;durata=20">Prenota 20 minuti</a>
     </div>
   </div>
 </section>
@@ -720,7 +722,7 @@ document.addEventListener('click',function(e){
         <ul class="ways">
           <li><b>WhatsApp</b><span><a href="https://wa.me/393400686228?text=Ciao%20Michele%2C%20ho%20visto%20mipassalacqua.it%3A%20vorrei%20parlarti%20della%20mia%20struttura.">Scrivimi su WhatsApp</a></span></li>
           <li><b>Telefono</b><span><a href="tel:+393400686228">340 068 6228</a></span></li>
-          <li><b>Chiamata</b><span><a href="https://calendly.com/michele-passalacqua/meet">Prenota 20 minuti su Calendly</a></span></li>
+          <li><b>Chiamata</b><span><a href="https://prenota.mipassalacqua.it/?tipo=telefonata&amp;durata=20">Prenota 20 minuti</a></span></li>
           <li><b>Email</b><span><a href="mailto:me@mipassalacqua.it">me@mipassalacqua.it</a></span></li>
           <li><b>LinkedIn</b><span><a href="https://www.linkedin.com/in/michelepassalacqua">michelepassalacqua</a></span></li>
         </ul>
