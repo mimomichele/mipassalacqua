@@ -67,7 +67,7 @@ window.mpContact=function(canale){
   gtag('event','conversion',{send_to:'AW-11099505711/4AsQCLz2jo4dEK-I1Kwp',transport_type:'beacon'});
 };
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';
-  if(h.indexOf('prenota.mipassalacqua.it')>-1)mpContact('prenota');
+  if(h.indexOf('prenota.mipassalacqua.it')>-1)gtag('event','clic_prenota',{pagina:location.pathname}); /* la conversione scatta sulla prenotazione confermata */
   else if(h.indexOf('wa.me/')>-1)mpContact('whatsapp');
   else if(h.indexOf('mailto:')===0)mpContact('email');
   else if(h.indexOf('tel:')===0)mpContact('telefono');
@@ -205,8 +205,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <div id="mp-consent" role="dialog" aria-label="Preferenze cookie"><div class="in"><p>Uso cookie di misurazione per capire quali campagne pubblicitarie portano contatti. Puoi accettarli o rifiutarli: il sito funziona allo stesso modo. <a href="/privacy.html">Informativa</a></p><div class="b"><button type="button" id="mp-no">Rifiuta</button><button type="button" id="mp-yes" class="ok">Accetta</button></div></div></div>
 <script>
 (function(){var el=document.getElementById('mp-consent');if(!el)return;var s=null;try{s=localStorage.getItem('mp_consent');}catch(e){}
+if(s){try{document.cookie='mp_consent='+s+';domain=.mipassalacqua.it;path=/;max-age=15552000;SameSite=Lax;Secure';}catch(e){}}
 if(!s){el.style.display='block';}
 function set(v){try{localStorage.setItem('mp_consent',v);}catch(e){}
+/* stessa scelta anche per prenota.mipassalacqua.it */try{document.cookie='mp_consent='+v+';domain=.mipassalacqua.it;path=/;max-age=15552000;SameSite=Lax;Secure';}catch(e){}
 var g=v==='granted';gtag('consent','update',{ad_storage:g?'granted':'denied',ad_user_data:g?'granted':'denied',ad_personalization:g?'granted':'denied',analytics_storage:g?'granted':'denied'});
 el.style.display='none';}
 document.getElementById('mp-yes').addEventListener('click',function(){set('granted');});
