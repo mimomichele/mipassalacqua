@@ -207,8 +207,10 @@ document.querySelectorAll('form[data-mp-lead]').forEach(function(f){var ok=f.par
 f.addEventListener('submit',function(e){e.preventDefault();
 if(f._honey&&f._honey.value)return;
 var miss=null;f.querySelectorAll('[required]').forEach(function(i){if(!miss&&!i.value.trim())miss=i;});
-if(miss){miss.focus();miss.style.outline='2px solid #b91c1c';return;}
-var em=f.email.value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){f.email.focus();f.email.style.outline='2px solid #b91c1c';return;}
+function err(i,t){var p=f.querySelector('.mp-err');if(!p){p=document.createElement('p');p.className='mp-err';p.setAttribute('role','alert');p.style.cssText='margin:0;padding:10px 12px;border-radius:2px;background:#FDECEC;color:#8A1C1C;font-size:15px;font-weight:600';f.insertBefore(p,f.querySelector('button'));}p.textContent=t;f.querySelectorAll('input,textarea').forEach(function(x){x.style.outline='';});i.style.outline='2px solid #b91c1c';i.focus();}
+if(miss){err(miss,miss.name==='email'?'Scrivi la tua email, cosi\u0300 posso risponderti.':(f.getAttribute('data-mp-lead')==='checkup'?'Scrivi il sito della tua struttura.':'Scrivi in una riga cosa ti porta via piu\u0300 tempo.'));return;}
+var em=f.email.value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err(f.email,'Controlla l\u2019email: sembra incompleta.');return;}
+var pe=f.querySelector('.mp-err');if(pe)pe.remove();
 var tipo=f.getAttribute('data-mp-lead'),testo=f.richiesta.value.trim();
 var o={tipo:tipo==='checkup'?'Check-up gratuito del sito':'Il compito che ti pesa',nome:'(dal modulo '+tipo+')',struttura:tipo==='checkup'?testo:'',messaggio:(tipo==='checkup'?'Richiesta di check-up gratuito per il sito: ':'Compito che porta via piu\u0300 tempo: ')+testo,richiesta:testo,email:em};
 f.style.display='none';if(ok)ok.style.display='block';if(window.mpContact)mpContact(tipo);
